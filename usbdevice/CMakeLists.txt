@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.2)
+cmake_minimum_required(VERSION 3.28)
 
 if(NOT DEFINED CMAKE_TOOLCHAIN_FILE)
   if(DEFINED ENV{VITASDK})
@@ -29,5 +29,5 @@ vita_create_self(usbdevice.skprx usbdevice CONFIG exports.yml UNSAFE)
 
 add_custom_target(usbdevice_all
   ALL
-  DEPENDS adrenaline_kernel.skprx-self
+  DEPENDS usbdevice.skprx-self
 )

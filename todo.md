@@ -1,11 +1,10 @@
 - Provide source for psp-packer
-- Provide source for galaxy
-- Provide source for march33
-- Automate frame.xml / template.xml versioning
-- Implement ISO (and updates) version display
 - UMD Video
-- ADHOC shenenigans
-- Redesign/rewrite recovery
+- ADHOC shenanigans
 - Fix pspemu resampler on vita side (drop mic patches)
-- Apply per-game flags/fixes
 - Apply custom color on initial setup
+
+- Show correct free size on `ef0:` in the XMB
+- Find a way to complete POPS title boot from `ef0:`
+- Add a working `ef0:` savedata item on XMB
+- Context menu not showing for `ef0:` items

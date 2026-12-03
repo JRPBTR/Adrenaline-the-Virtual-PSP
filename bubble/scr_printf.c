@@ -12,9 +12,7 @@
  * $Id: scr_printf.c 2450 2009-01-04 23:53:02Z oopo $
  */
 #include <vitasdk.h>
-#include <stdio.h>
 #include <stdarg.h>
-#include <string.h>
 
 #include "pspdebug.h"
 
@@ -33,7 +31,7 @@ static int bg_enable = 1;
 static void* g_vram_base = NULL;
 static int g_vram_offset = 0;
 static int g_vram_mode = SCE_DISPLAY_PIXELFORMAT_A8B8G8R8;
-static int init = 0;
+static int g_init = 0;
 static int clearline_en = 1;
 
 static void clear_screen_32(uint32_t color)
@@ -44,7 +42,7 @@ static void clear_screen_32(uint32_t color)
 
   for(x = 0; x < (PSV_LINE_SIZE * PSV_SCREEN_HEIGHT); x++)
   {
-    *vram++ = color; 
+    *vram++ = color;
   }
 }
 
@@ -89,7 +87,7 @@ void psvDebugScreenInitEx(void *vram_base, int mode, int setup)
     sceDisplaySetFrameBuf(&framebuf, 1);
   }
   clear_screen(bg_col);
-  init = 1;
+  g_init = 1;
 }
 
 void psvDebugScreenInit()
@@ -98,7 +96,7 @@ void psvDebugScreenInit()
   psvDebugScreenInitEx(NULL, SCE_DISPLAY_PIXELFORMAT_A8B8G8R8, 1);
 }
 
-void psvDebugScreenEnableBackColor(int enable) 
+void psvDebugScreenEnableBackColor(int enable)
 {
   bg_enable = enable;
 }
@@ -139,7 +137,7 @@ void psvDebugScreenClear()
 {
   int y;
 
-  if(!init)
+  if(!g_init)
   {
     return;
   }
@@ -178,7 +176,7 @@ static void debug_put_char_32(int x, int y, uint32_t color, uint32_t bgc, uint8_
   uint32_t *vram_ptr;
   uint32_t *vram;
 
-  if(!init)
+  if(!g_init)
   {
     return;
   }
@@ -197,15 +195,15 @@ static void debug_put_char_32(int x, int y, uint32_t color, uint32_t bgc, uint8_
     for (j=0; j < 8; j++)
     {
       if ((*font & (128 >> j))) {
-        vram_ptr[0] = color; 
-        vram_ptr[1] = color; 
-        vram_ptr[0 + PSV_LINE_SIZE] = color; 
-        vram_ptr[1 + PSV_LINE_SIZE] = color; 
+        vram_ptr[0] = color;
+        vram_ptr[1] = color;
+        vram_ptr[0 + PSV_LINE_SIZE] = color;
+        vram_ptr[1 + PSV_LINE_SIZE] = color;
       } else if(bg_enable) {
-        vram_ptr[0] = bgc; 
-        vram_ptr[1] = bgc; 
-        vram_ptr[0 + PSV_LINE_SIZE] = bgc; 
-        vram_ptr[1 + PSV_LINE_SIZE] = bgc; 
+        vram_ptr[0] = bgc;
+        vram_ptr[1] = bgc;
+        vram_ptr[0 + PSV_LINE_SIZE] = bgc;
+        vram_ptr[1 + PSV_LINE_SIZE] = bgc;
       }
 
       vram_ptr += 2;
@@ -227,10 +225,9 @@ void  _psvDebugScreenClearLine( int Y)
 {
   if(clearline_en)
   {
-    int i;
     if(bg_enable)
     {
-      for (i=0; i < MX; i++)
+      for (int i=0; i < MX; i++)
       {
         psvDebugScreenPutChar( i*7 , Y * 8, bg_col, 219);
       }
@@ -258,7 +255,7 @@ int psvDebugScreenPrintData(const char *buff, int size)
   int j;
   char c;
 
-  if(!init)
+  if(!g_init)
   {
     return 0;
   }
@@ -314,5 +311,6 @@ void psvDebugScreenPrintf(const char *format, ...)
 
   va_start(opt, format);
   bufsz = sceClibVsnprintf( buff, (size_t) sizeof(buff), format, opt);
+  va_end(opt);
   (void) psvDebugScreenPrintData(buff, bufsz);
 }
